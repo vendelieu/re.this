@@ -39,8 +39,15 @@
             </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
         </button>
         <div class="navigation-controls--break ui-kit_mobile-only"></div>
-        <div class="library-version" id="library-version">0.4.5
-        </div>
+        <div class="library-version" id="library-version">
+<dokka-template-command data="{&quot;@class&quot;:&quot;org.jetbrains.dokka.base.templating.ReplaceVersionsCommand&quot;,&quot;location&quot;:&quot;eu.vendeli.rethis.utils/index.html&quot;}"><div class="dropdown versions-dropdown" data-role="dropdown">
+  <div class="button button_dropdown versions-dropdown-button" role="combobox" data-role="dropdown-toggle" aria-controls="versions-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Select version" tabindex="0" title="0.5.0"><span class="versions-dropdown-button-text">0.5.0</span></div>
+  <div class="dropdown--list dropdown--list_positioned_left versions-dropdown-data" role="listbox" data-role="dropdown-listbox" aria-label="Versions" id="versions-listbox">
+    <div class="dropdown--header" data-remove-style="true" style="display: none"><span>Select version</span><button class="button" data-role="dropdown-toggle" aria-label="Close versions selection"><i class="ui-kit-icon ui-kit-icon_cross"></i></button></div>
+<a href="index.html" class="dropdown--option dropdown--option_active dropdown--option-link" style="display: block; padding: 5px; color: #fff" data-remove-style="true" role="option" title="0.5.0"><span class="dropdown--option-icon dropdown--option-icon_selected"></span><span class="dropdown--option-text">0.5.0</span></a><a href="../../older/0.4.5/shared/eu.vendeli.rethis.utils/index.html" class="dropdown--option dropdown--option-link" style="display: block; padding: 5px; color: #fff" data-remove-style="true" role="option" title="0.4.5"><span class="dropdown--option-icon"></span><span class="dropdown--option-text">0.4.5</span></a></div>
+  <div class="dropdown--overlay"></div>
+</div>
+</dokka-template-command>        </div>
         <div class="navigation-controls">
         <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
                 <button class="platform-tag platform-selector common-like" data-active="" aria-pressed="true" data-filter=":shared/commonMain">common</button>
@@ -112,6 +119,21 @@
               <div>
                 <div class="title">
                   <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":shared/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><span data-unresolved-link="kotlinx.io/Buffer///PointingToDeclaration/">Buffer</span><span class="token punctuation">.</span><a href="parse-code.html"><span class="token function">parseCode</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">default<span class="token operator">: </span><a href="../eu.vendeli.rethis.shared.types/-resp-code/index.html">RespCode</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../eu.vendeli.rethis.shared.types/-resp-code/index.html">RespCode</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-819569549%2FFunctions%2F491975536" anchor-label="skipNullAggregateHeader" id="-819569549%2FFunctions%2F491975536" data-filterable-set=":shared/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":shared/commonMain" data-filterable-set=":shared/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="skip-null-aggregate-header.html"><span>skip</span><wbr><span>Null</span><wbr><span>Aggregate</span><wbr><span><span>Header</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-819569549%2FFunctions%2F491975536"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":shared/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><span data-unresolved-link="kotlinx.io/Buffer///PointingToDeclaration/">Buffer</span><span class="token punctuation">.</span><a href="skip-null-aggregate-header.html"><span class="token function">skipNullAggregateHeader</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Called right after an aggregate type byte was read: consumes a negative size header (the RESP2 null array <code class="lang-kotlin">*-1\r\n</code>) and returns <code class="lang-kotlin">true</code>, or leaves the buffer untouched and returns <code class="lang-kotlin">false</code>.</p></div></div></div>
                 </div>
               </div>
             </div>

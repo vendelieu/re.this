@@ -39,8 +39,15 @@
             </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
         </button>
         <div class="navigation-controls--break ui-kit_mobile-only"></div>
-        <div class="library-version" id="library-version">0.4.5
-        </div>
+        <div class="library-version" id="library-version">
+<dokka-template-command data="{&quot;@class&quot;:&quot;org.jetbrains.dokka.base.templating.ReplaceVersionsCommand&quot;,&quot;location&quot;:&quot;eu.vendeli.rethis.configuration/-re-this-configuration/metrics-recorder.html&quot;}"><div class="dropdown versions-dropdown" data-role="dropdown">
+  <div class="button button_dropdown versions-dropdown-button" role="combobox" data-role="dropdown-toggle" aria-controls="versions-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Select version" tabindex="0" title="0.5.0"><span class="versions-dropdown-button-text">0.5.0</span></div>
+  <div class="dropdown--list dropdown--list_positioned_left versions-dropdown-data" role="listbox" data-role="dropdown-listbox" aria-label="Versions" id="versions-listbox">
+    <div class="dropdown--header" data-remove-style="true" style="display: none"><span>Select version</span><button class="button" data-role="dropdown-toggle" aria-label="Close versions selection"><i class="ui-kit-icon ui-kit-icon_cross"></i></button></div>
+<a href="metrics-recorder.html" class="dropdown--option dropdown--option_active dropdown--option-link" style="display: block; padding: 5px; color: #fff" data-remove-style="true" role="option" title="0.5.0"><span class="dropdown--option-icon dropdown--option-icon_selected"></span><span class="dropdown--option-text">0.5.0</span></a><a href="../../../older/0.4.5/client/eu.vendeli.rethis.configuration/-re-this-configuration/metrics-recorder.html" class="dropdown--option dropdown--option-link" style="display: block; padding: 5px; color: #fff" data-remove-style="true" role="option" title="0.4.5"><span class="dropdown--option-icon"></span><span class="dropdown--option-text">0.4.5</span></a></div>
+  <div class="dropdown--overlay"></div>
+</div>
+</dokka-template-command>        </div>
         <div class="navigation-controls">
         <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
                 <button class="platform-tag platform-selector common-like" data-active="" aria-pressed="true" data-filter=":client/commonMain">common</button>
@@ -96,7 +103,7 @@
   <div class="cover ">
     <h1 class="cover"><span>metrics</span><wbr><span><span>Recorder</span></span></h1>
   </div>
-  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":client/commonMain"><div class="symbol monospace"><span class="token keyword">var </span><a href="metrics-recorder.html">metricsRecorder</a><span class="token operator">: </span><a href="../../eu.vendeli.rethis.types.interfaces/-metrics-recorder/index.html">MetricsRecorder</a><span class="token operator">?</span><span class="source-link-wrapper"><span class="source-link" data-element-type="source-link">(<a href="https://github.com/vendelieu/re.this/blob/master/client/src/commonMain/kotlin/eu/vendeli/rethis/configuration/ReThisConfiguration.kt#L169">source</a>)</span></span></div><p class="paragraph">Optional recorder for runtime metrics (commands, pool, cluster, pub/sub).</p><p class="paragraph"><code class="lang-kotlin">null</code> (default) means metrics are off — every instrumentation site short-circuits via <code class="lang-kotlin">?.</code>, paying nothing (no virtual dispatch, no allocations, label arguments are not evaluated). Provide a custom <a href="../../eu.vendeli.rethis.types.interfaces/-metrics-recorder/index.html">MetricsRecorder</a> to bridge into Micrometer / OpenTelemetry / Prometheus.</p></div></div>
+  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":client/commonMain"><div class="symbol monospace"><span class="token keyword">var </span><a href="metrics-recorder.html">metricsRecorder</a><span class="token operator">: </span><a href="../../eu.vendeli.rethis.types.interfaces/-metrics-recorder/index.html">MetricsRecorder</a><span class="token operator">?</span><span class="source-link-wrapper"><span class="source-link" data-element-type="source-link">(<a href="https://github.com/vendelieu/re.this/blob/master/client/src/commonMain/kotlin/eu/vendeli/rethis/configuration/ReThisConfiguration.kt#L174">source</a>)</span></span></div><p class="paragraph">Optional recorder for runtime metrics (commands, pool, cluster, pub/sub).</p><p class="paragraph"><code class="lang-kotlin">null</code> (default) means metrics are off — every instrumentation site short-circuits via <code class="lang-kotlin">?.</code>, paying nothing (no virtual dispatch, no allocations, label arguments are not evaluated). Provide a custom <a href="../../eu.vendeli.rethis.types.interfaces/-metrics-recorder/index.html">MetricsRecorder</a> to bridge into Micrometer / OpenTelemetry / Prometheus.</p></div></div>
 </div>
     <div class="footer">
         <div class="footer--container">
