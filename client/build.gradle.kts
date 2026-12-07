@@ -12,7 +12,7 @@ plugins {
     alias(libs.plugins.deteKT)
     alias(libs.plugins.ktlinter)
     alias(libs.plugins.kotlin.binvalid)
-    alias(libs.plugins.kover)
+    id("org.jetbrains.kotlinx.kover")
     alias(libs.plugins.kotlin.serde)
     dokka
     publish

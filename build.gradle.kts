@@ -5,6 +5,9 @@ allprojects {
     }
     group = "eu.vendeli"
     version = providers.environmentVariable("libVersion").getOrElse("dev")
+
+    // patched transitive versions for build/test tooling, sourced from libs.versions.toml
+    apply(plugin = "security-pins")
 }
 
 plugins {

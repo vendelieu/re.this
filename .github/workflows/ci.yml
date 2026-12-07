@@ -170,9 +170,8 @@ jobs:
 
   build:
     name: Build
-    # Run on all PRs and on master pushes. Skip dev pushes — the PR that produced the
-    # dev push already ran build, and direct pushes to dev are not part of the workflow.
-    if: ${{ github.event_name == 'pull_request' || github.ref == 'refs/heads/master' }}
+    # Runs on every PR and every push to master and dev: changes are often pushed to dev
+    # directly, and the Release workflow is the first place their tests would otherwise run.
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
