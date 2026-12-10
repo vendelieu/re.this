@@ -4,7 +4,7 @@ import java.util.*
 
 plugins {
     kotlin("jvm")
-    kotlin("plugin.allopen") version "2.4.21"
+    kotlin("plugin.allopen") version "2.5.0"
     id("org.jetbrains.kotlinx.benchmark") version "0.5.0"
 }
 
