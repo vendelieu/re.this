@@ -4,8 +4,8 @@ import java.util.*
 
 plugins {
     kotlin("jvm")
-    kotlin("plugin.allopen") version "2.4.21"
-    id("org.jetbrains.kotlinx.benchmark") version "0.5.0"
+    kotlin("plugin.allopen") version "2.5.0"
+    id("org.jetbrains.kotlinx.benchmark") version "0.6.0"
 }
 
 repositories {
@@ -13,7 +13,7 @@ repositories {
 }
 
 dependencies {
-    implementation("org.jetbrains.kotlinx:kotlinx-benchmark-runtime:0.5.0")
+    implementation("org.jetbrains.kotlinx:kotlinx-benchmark-runtime:0.6.0")
     implementation(project(":client"))
     implementation("redis.clients:jedis:8.1.0")
     implementation("io.lettuce:lettuce-core:7.9.0.RELEASE")
