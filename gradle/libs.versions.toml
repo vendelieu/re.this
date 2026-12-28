@@ -44,7 +44,7 @@ npm-glob = "14.0.6"
 # renovate: datasource=npm depName=minimatch
 npm-minimatch = "11.0.8"
 # renovate: datasource=npm depName=diff
-npm-diff = "9.0.0"
+npm-diff = "10.0.1"
 
 [libraries]
 kotlinx-io-core = { module = "org.jetbrains.kotlinx:kotlinx-io-core", version.ref = "io" }
