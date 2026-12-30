@@ -42,7 +42,7 @@ npm-serialize-javascript = "7.1.3"
 # renovate: datasource=npm depName=glob
 npm-glob = "14.0.6"
 # renovate: datasource=npm depName=minimatch
-npm-minimatch = "11.0.8"
+npm-minimatch = "11.0.25"
 # renovate: datasource=npm depName=diff
 npm-diff = "10.0.1"
 
