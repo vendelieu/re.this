@@ -182,15 +182,21 @@ internal fun parseAutoClaim(reply: List<RType>): AutoClaimPage {
         val parts = (entry as? RArray)?.value ?: error("Invalid XAUTOCLAIM response: entry is not an array")
         val id = parts.firstOrNull().text() ?: error("Invalid XAUTOCLAIM response: entry without id")
         val data = when (val raw = parts.getOrNull(1)) {
-            is RArray -> raw.value.chunked(2).associate { pair ->
-                val field = pair[0].text().orEmpty()
-                val value = pair.getOrNull(1) ?: RType.Null
-                field to value
+            is RArray -> {
+                raw.value.chunked(2).associate { pair ->
+                    val field = pair[0].text().orEmpty()
+                    val value = pair.getOrNull(1) ?: RType.Null
+                    field to value
+                }
             }
 
-            is RMap -> raw.value.entries.associate { it.key.text().orEmpty() to (it.value ?: RType.Null) }
+            is RMap -> {
+                raw.value.entries.associate { it.key.text().orEmpty() to (it.value ?: RType.Null) }
+            }
 
-            else -> emptyMap()
+            else -> {
+                emptyMap()
+            }
         }
         XReadGroupMessage(id, data)
     }
