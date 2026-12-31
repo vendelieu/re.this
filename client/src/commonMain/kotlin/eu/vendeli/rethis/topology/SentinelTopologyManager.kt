@@ -164,7 +164,7 @@ class SentinelTopologyManager(
         throw IllegalStateException("Unable to fetch Sentinel topology for '$masterName'", lastFailure)
     }
 
-    override suspend fun route(request: CommandRequest) = snapshot.load()?.let {
+    override suspend fun route(request: CommandRequest): ConnectionProvider = snapshot.load()?.let {
         if (request.operation == RedisOperation.WRITE) return it.providers[it.masterIdx]
         cfg.readFromStrategy.pick(request, it)
     } ?: throw ReThisException("Sentinel topology not initialized")
