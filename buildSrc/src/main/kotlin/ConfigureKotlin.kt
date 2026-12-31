@@ -53,12 +53,6 @@ fun Project.configureKotlin(block: KotlinMultiplatformExtension.() -> Unit) {
 
         macosArm64()
 
-        // TODO: remove when deprecation process is complete.
-        macosX64()
-        watchosX64()
-        tvosX64()
-
-        watchosArm32()
         watchosArm64()
         watchosSimulatorArm64()
 
