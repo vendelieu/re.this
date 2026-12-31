@@ -23,11 +23,15 @@ internal fun ClusterSnapshot.replicasOrMasterOf(slot: Int): IntArray {
 sealed class ReadFrom : ReadFromStrategy {
     object Master : ReadFromStrategy {
         override fun pick(request: CommandRequest, snapshot: Snapshot) = when (snapshot) {
-            is SentinelSnapshot -> snapshot.providers[snapshot.masterIdx]
+            is SentinelSnapshot -> {
+                snapshot.providers[snapshot.masterIdx]
+            }
 
-            is ClusterSnapshot -> request.computedSlot?.let {
-                snapshot.providers[snapshot.masterIndexOf(it)]
-            } ?: snapshot.providers.first()
+            is ClusterSnapshot -> {
+                request.computedSlot?.let {
+                    snapshot.providers[snapshot.masterIndexOf(it)]
+                } ?: snapshot.providers.first()
+            }
         }
     }
 

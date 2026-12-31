@@ -105,26 +105,44 @@ class FakeRespServer(
         val sub = command.getOrNull(1)?.uppercase()
         name?.let { replyDelays[it] }?.let { kotlinx.coroutines.delay(it) }
         when {
-            name != null && name in replies -> output.writeStringUtf8(replies.getValue(name))
-
-            name != null && commandReplies.containsKey(name) -> output.writeStringUtf8(commandReplies.getValue(name))
-
-            name == "HELLO" -> output.writeStringUtf8(helloReply)
-
-            name == "PING" -> output.writeStringUtf8("+PONG\r\n")
-
-            name == "SENTINEL" && sub == "GET-MASTER-ADDR-BY-NAME" -> output.writeStringUtf8(masterReply)
-
-            name == "SENTINEL" && (sub == "REPLICAS" || sub == "SLAVES") -> output.writeStringUtf8(replicasReply)
-
-            name == "CLUSTER" && sub == "SLOTS" -> output.writeStringUtf8(clusterSlotsReply)
-
-            name == "SUBSCRIBE" -> command.drop(1).forEachIndexed { i, channel ->
-                subscribers.getOrPut(channel) { CopyOnWriteArrayList() }.add(output)
-                output.writeStringUtf8("*3\r\n\$9\r\nsubscribe\r\n${bulk(channel)}:${i + 1}\r\n")
+            name != null && name in replies -> {
+                output.writeStringUtf8(replies.getValue(name))
             }
 
-            else -> output.writeStringUtf8("+OK\r\n")
+            name != null && commandReplies.containsKey(name) -> {
+                output.writeStringUtf8(commandReplies.getValue(name))
+            }
+
+            name == "HELLO" -> {
+                output.writeStringUtf8(helloReply)
+            }
+
+            name == "PING" -> {
+                output.writeStringUtf8("+PONG\r\n")
+            }
+
+            name == "SENTINEL" && sub == "GET-MASTER-ADDR-BY-NAME" -> {
+                output.writeStringUtf8(masterReply)
+            }
+
+            name == "SENTINEL" && (sub == "REPLICAS" || sub == "SLAVES") -> {
+                output.writeStringUtf8(replicasReply)
+            }
+
+            name == "CLUSTER" && sub == "SLOTS" -> {
+                output.writeStringUtf8(clusterSlotsReply)
+            }
+
+            name == "SUBSCRIBE" -> {
+                command.drop(1).forEachIndexed { i, channel ->
+                    subscribers.getOrPut(channel) { CopyOnWriteArrayList() }.add(output)
+                    output.writeStringUtf8("*3\r\n\$9\r\nsubscribe\r\n${bulk(channel)}:${i + 1}\r\n")
+                }
+            }
+
+            else -> {
+                output.writeStringUtf8("+OK\r\n")
+            }
         }
     }
 
