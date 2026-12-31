@@ -56,11 +56,15 @@ internal suspend inline fun <R> ConnectionProvider.withConnection(block: (RConne
 }
 
 private suspend fun ConnectionProvider.closeFinally(connection: RConnection, cause: Throwable?): Unit = when {
-    cause == null -> releaseConnection(connection)
+    cause == null -> {
+        releaseConnection(connection)
+    }
 
-    else -> try {
-        disposeConnection(connection)
-    } catch (closeException: Throwable) {
-        cause.addSuppressed(closeException)
+    else -> {
+        try {
+            disposeConnection(connection)
+        } catch (closeException: Throwable) {
+            cause.addSuppressed(closeException)
+        }
     }
 }
